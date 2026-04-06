@@ -1,0 +1,90 @@
+﻿<div id="fakty-box" style="font-family: 'Segoe UI', Arial; background: rgba(0, 0, 0, 0.7); border-left: 5px solid #ab47bc; padding: 25px; color: #ffffff; border-radius: 0 15px 15px 0; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); min-height: 180px; display: flex; flex-direction: column; justify-content: center;">
+  
+  <div style="font-size: 20px; font-weight: bold; color: #ab47bc; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px;">Dnešná zaujímavosť:</div>
+  
+  <div id="fakt-text" style="font-size: 28px; line-height: 1.4;">Načítavam...</div>
+
+</div>
+
+<script>
+// OVERENÁ DATABÁZA FAKTOV (61 faktov)
+var databazaFaktov = [
+  "Med sa nikdy nepokazí. Archeológovia našli v egyptských pyramídach med starý 3000 rokov, ktorý sa dal stále jesť.",
+  "Chobotnica má tri srdcia a jej krv má modrú farbu.",
+  "Banány sú z botanického hľadiska bobule, ale jahody nie.",
+  "Na Jupiteri a Saturne pršia diamanty vďaka extrémnemu tlaku v atmosfére.",
+  "Žirafa si dokáže obliznúť vlastné uši, jej jazyk meria až 50 centimetrov.",
+  "Najdlhší zaznamenaný let sliepky trval približne 13 sekúnd.",
+  "Oko pštrosa je fyzicky väčšie ako jeho mozog.",
+  "Slimák dokáže v nepriaznivých podmienkach prespať aj 3 roky v kuse.",
+  "Kravy majú najlepších kamarátov a sú v obrovskom strese, keď ich od seba rozdelia.",
+  "Astronauti tvrdia, že vesmír vonia ako spálený steak alebo horúci kov.",
+  "Na planéte Venuša trvá jeden deň (otočenie okolo osi) dlhšie ako jeden rok (obeh okolo Slnka).",
+  "Sloní chobot obsahuje viac ako 40 000 svalov, čo je oveľa viac ako má človek v celom tele.",
+  "Odtlačky prstov koaly sú pod mikroskopom takmer na nerozoznanie od tých ľudských.",
+  "Blesk udrie do našej planéty približne 40 až 100-krát každú jednu sekundu.",
+  "Ľudské kosti sú vo svojej štruktúre pevnejšie ako betón rovnakej hmotnosti.",
+  "Jazyk chameleóna môže byť až dvakrát taký dlhý ako jeho celé telo.",
+  "Včela medonosná musí navštíviť asi 2 milióny kvetov, aby vyrobila pol kila medu.",
+  "Delfíny nikdy nespia úplne. Spí vždy len polovica ich mozgu a jedno oko majú otvorené.",
+  "Najkratšia vojna v dejinách ľudstva trvala len 38 minút. Bolo to v roku 1896 medzi Britániou a Zanzibarom.",
+  "Ľudské oko dokáže rozlíšiť až 10 miliónov rôznych farebných odtieňov.",
+  "Krokodíl nedokáže vyplaziť jazyk von z tlamy, pretože ho má prirastený k spodnej čelusti.",
+  "Voda tvorí približne 60 % hmotnosti dospelého človeka.",
+  "Až 50 až 80 % všetkého kyslíka na Zemi neprodukujú stromy, ale mikroskopické riasy v oceánoch.",
+  "Srdce modrej veľryby váži okolo 180 kg a je veľké približne ako menšie autíčko na autodróme.",
+  "Ak by ste dokázali poskladať kúsok papiera 42-krát na polovicu, jeho hrúbka by dosiahla až na Mesiac.",
+  "Na Zemi je viac stromov (približne 3 bilióny), než je hviezd v našej galaxii Mliečna dráha.",
+  "Zubná sklovina je najtvrdšia látka v celom ľudskom tele.",
+  "Tigre nemajú pruhovanú len srsť, ale aj samotnú kožu pod ňou.",
+  "Prvý počítačový vírus na svete bol vytvorený v roku 1971 a volal sa Creeper.",
+  "Človek počas svojho života vyprodukuje toľko slín, že by to naplnilo dva plavecké bazény.",
+  "Plameniaky sú ružové len preto, že jedia obrovské množstvo kreviet a rias bohatých na betakarotén.",
+  "Voda, ktorú dnes pijeme, je s najväčšou pravdepodobnosťou staršia ako samotné Slnko.",
+  "Chobotnica nemá len tri srdcia, ale má v podstate 9 mozgov – jeden hlavný a osem menších v každom chápadle.",
+  "Jahoda je jediné ovocie, ktoré má svoje semienka na vonkajšej strane. V priemere ich má okolo 200.",
+  "Arašidy v skutočnosti nie sú orechy, ale strukoviny, podobne ako hrach alebo fazuľa.",
+  "Sovy nedokážu hýbať očami, pretože ich nemajú guľaté, ale v tvare valca. Preto musia otáčať celou hlavou.",
+  "Delfíny si navzájom dávajú mená. Používajú na to špecifické hvizdy, ktorými sa v mori oslovujú.",
+  "Najvyššia hora sveta Mount Everest každým rokom narastie približne o 4 milimetre.",
+  "Naša ľudská DNA je na viac ako 50 % zhodná s DNA obyčajného banánu.",
+  "Včely medonosné majú vynikajúcu pamäť a dokážu rozoznávať ľudské tváre.",
+  "Leňochody dokážu zadržať dych pod vodou až na 40 minút.",
+  "Slnko je také obrovské, že tvorí až 99,86 % celkovej hmotnosti našej slnečnej sústavy.",
+  "Vtákopysk podivný vôbec nemá žalúdok. Jeho pažerák prechádza rovno do čriev.",
+  "Z botanického hľadiska je paradajka ovocie, zatiaľ čo rebarbora sa radí medzi zeleninu.",
+  "Žraloky plávajú v našich oceánoch už viac ako 400 miliónov rokov. Sú staršie ako prvé stromy.",
+  "Slávna Oxfordská univerzita v Anglicku bola založená skôr, ako vznikla Aztécka ríša.",
+  "Vesmír ukrýva planétu, ktorá je celá pokrytá horúcim ľadom.",
+  "Motýle majú chuťové poháriky na nohách. Keď pristanú na kvete, okamžite vedia, či je sladký.",
+  "Holuby dokážu rozlišovať množstvá a naučiť sa zoraďovať čísla.",
+  "Vďaka prírodnému cukru vás ranné zjedenie jablka preberie lepšie ako káva.",
+  "Ľudský nos a uši nikdy neprestanú rásť vplyvom starnutia chrupavky.",
+  "Kleopatra žila časovo bližšie k iPhonu než k postaveniu Veľkej pyramídy v Gíze.",
+  "Priemerný letný oblak váži približne 500 ton, čo je rovnaká hmotnosť ako 100 slonov.",
+  "Hmotnosť všetkých mravcov na Zemi by sa takmer vyrovnala hmotnosti všetkých ľudí.",
+  "V svetových oceánoch sa nachádza obrovské množstvo rozpusteného zlata.",
+  "Zvuk sa šíri vo vode viac ako štyrikrát rýchlejšie než vo vzduchu.",
+  "Nemôžete hmkať so zavretými ústami, ak si zároveň pevne držíte nos.",
+  "Ľudská krv nie je nikdy modrá. Vždy je červená – svetlá alebo tmavá.",
+  "Kyslík ako plyn nemá farbu, ale ako kvapalina má krásnu svetlomodrú farbu.",
+  "Zem je jediná planéta v našej sústave, ktorá nie je pomenovaná po rímskom alebo gréckom bohovi.",
+  "Trus austrálskeho vombata má prirodzený tvar kocky, aby sa neskotúľal z kameňov."
+];
+
+function nastavDnesnyFakt() {
+  var dnes = new Date();
+  
+  // Vytvoríme unikátne číslo dňa (sčítame deň, mesiac a rok)
+  var cisloDna = dnes.getDate() + dnes.getMonth() + dnes.getFullYear();
+  
+  // Vyberieme index faktu tak, aby nikdy nepresiahol dĺžku zoznamu
+  var index = cisloDna % databazaFaktov.length;
+  
+  // Zobrazíme fakt
+  document.getElementById('fakt-text').innerHTML = databazaFaktov[index];
+}
+
+// Spustíme hneď po načítaní
+nastavDnesnyFakt();
+</script>
